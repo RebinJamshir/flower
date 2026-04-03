@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You, My Love 🌸</title>
+  <meta name="description" content="A beautiful 3D flower bouquet created with love, just for you." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating petals canvas -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- Particle field -->
+  <div id="particle-field"></div>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-content">
+      <div class="flower-badge">🌸</div>
+      <h1 class="hero-title">
+        <span class="title-line title-for">For</span>
+        <span class="title-line title-name" id="girlfriend-name">My Love</span>
+      </h1>
+      <p class="hero-subtitle">Every flower in this garden blooms for you</p>
+      <button class="cta-btn" id="enter-btn" onclick="revealMessage()">
+        <span class="btn-icon">💌</span>
+        <span>Open Your Gift</span>
+      </button>
+    </div>
+    <div class="hero-bouquet-wrapper">
+      <div class="hero-bouquet" id="hero-bouquet">
+        <canvas id="three-canvas"></canvas>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-dot"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- Love Message Section -->
+  <section id="message-section" class="message-section hidden" aria-hidden="true">
+    <div class="message-inner">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="letter" id="letter">
+            <div class="letter-header">
+              <span class="letter-rose">🌹</span>
+              <h2>A Message From My Heart</h2>
+              <span class="letter-rose">🌹</span>
+            </div>
+            <div class="letter-body">
+              <p id="love-letter-text">
+                To the most beautiful person in my world,<br><br>
+                Every time I see a flower, I think of you —<br>
+                the way your smile blooms, warm and full of light.<br><br>
+                You are <em>my favorite flower</em>, always in full bloom,<br>
+                making every moment more colorful and alive.<br><br>
+                This garden of flowers is just a tiny reflection<br>
+                of how much beauty you bring into my life.<br><br>
+                I love you more than all the flowers in the world. 🌸
+              </p>
+              <div class="letter-signature">
+                — Yours, always ❤️
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Garden Section -->
+  <section id="garden-section" class="garden-section">
+    <div class="section-header">
+      <div class="section-badge">🌺</div>
+      <h2 class="section-title">Your <em>Flower Garden</em></h2>
+      <p class="section-subtitle">Each one chosen just for you</p>
+    </div>
+    <div class="flower-grid" id="flower-grid">
+      <!-- Flowers rendered by JS -->
+    </div>
+  </section>
+
+  <!-- Bouquet 3D Section -->
+  <section id="bouquet-section" class="bouquet-section">
+    <div class="bouquet-content">
+      <div class="bouquet-text">
+        <div class="section-badge">💐</div>
+        <h2 class="section-title">Your <em>Bouquet</em></h2>
+        <p class="bouquet-desc">
+          I handpicked each petal with love,<br>
+          arranged them just for you.<br>
+          A bouquet as beautiful as you are.
+        </p>
+        <div class="flower-meanings">
+          <div class="meaning-item">
+            <span class="meaning-icon">🌹</span>
+            <div>
+              <strong>Red Rose</strong>
+              <p>Deep, eternal love</p>
+            </div>
+          </div>
+          <div class="meaning-item">
+            <span class="meaning-icon">🌸</span>
+            <div>
+              <strong>Cherry Blossom</strong>
+              <p>Gentle & fleeting beauty</p>
+            </div>
+          </div>
+          <div class="meaning-item">
+            <span class="meaning-icon">🌺</span>
+            <div>
+              <strong>Hibiscus</strong>
+              <p>Rare and precious</p>
+            </div>
+          </div>
+          <div class="meaning-item">
+            <span class="meaning-icon">🌻</span>
+            <div>
+              <strong>Sunflower</strong>
+              <p>You are my sunshine</p>
+            </div>
+          </div>
+          <div class="meaning-item">
+            <span class="meaning-icon">💜</span>
+            <div>
+              <strong>Lavender</strong>
+              <p>Calm and devotion</p>
+            </div>
+          </div>
+          <div class="meaning-item">
+            <span class="meaning-icon">🤍</span>
+            <div>
+              <strong>White Lily</strong>
+              <p>Pure and radiant</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bouquet-3d-container">
+        <div class="bouquet-3d-scene" id="bouquet-scene">
+          <!-- 3D CSS bouquet -->
+          <div class="bouquet-3d" id="css-bouquet">
+            <div class="stem-group">
+              <div class="stem s1"></div>
+              <div class="stem s2"></div>
+              <div class="stem s3"></div>
+              <div class="stem s4"></div>
+              <div class="stem s5"></div>
+            </div>
+            <div class="flower-head-group">
+              <div class="flower-head fh1">
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+                <div class="center"></div>
+              </div>
+              <div class="flower-head fh2">
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+                <div class="center"></div>
+              </div>
+              <div class="flower-head fh3">
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+                <div class="center"></div>
+              </div>
+              <div class="flower-head fh4">
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+                <div class="center"></div>
+              </div>
+              <div class="flower-head fh5">
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+                <div class="center"></div>
+              </div>
+            </div>
+            <div class="ribbon"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Count Section -->
+  <section class="count-section">
+    <div class="count-inner">
+      <h2 class="count-title">In Numbers…</h2>
+      <div class="count-grid">
+        <div class="count-card">
+          <div class="count-number" data-target="365">0</div>
+          <div class="count-label">Days I've loved you</div>
+          <div class="count-icon">🌹</div>
+        </div>
+        <div class="count-card">
+          <div class="count-number" data-target="1000">0</div>
+          <div class="count-label">Reasons you're amazing</div>
+          <div class="count-icon">✨</div>
+        </div>
+        <div class="count-card">
+          <div class="count-number" data-target="∞" data-special="true">0</div>
+          <div class="count-label">Times I'd choose you again</div>
+          <div class="count-icon">💫</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Section -->
+  <section class="closing-section">
+    <div class="closing-inner">
+      <div class="heart-burst" id="heart-burst">
+        <span class="heartbig">❤️</span>
+      </div>
+      <h2 class="closing-title">Always & Forever</h2>
+      <p class="closing-subtitle">
+        This page will bloom every time you open it,<br>
+        just like my heart blooms every time I see you.
+      </p>
+      <button class="petal-shower-btn" onclick="triggerPetalShower()">
+        🌸 Shower of Petals
+      </button>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
